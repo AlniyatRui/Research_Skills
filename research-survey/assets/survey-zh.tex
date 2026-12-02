@@ -1,25 +1,30 @@
 % !TeX program = xelatex
-% 配套样式：在同一目录放置官方 neurips_2026.sty。
-% https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip
-% 用 xelatex -no-shell-escape -halt-on-error survey-zh.tex 编译。
-\documentclass{article}
-\PassOptionsToPackage{numbers,compress}{natbib}
+% 将 NeurIPS 2026 样式包中的 neurips_2026.sty 放在同一目录。
+% 使用含 xeCJK 与 Fandol 字体的 XeLaTeX 编译两遍，或使用 Tectonic。
+\documentclass[11pt,letterpaper]{article}
+\let\surveyNormalSize\normalsize
+\let\surveySmallSize\small
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
 \usepackage[preprint]{neurips_2026}
 
 \PassOptionsToPackage{no-math}{fontspec}
 \usepackage{xeCJK}
-\usepackage[T1]{fontenc}
-\renewcommand{\rmdefault}{ptm}
-\renewcommand{\sfdefault}{phv}
-\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
-\usepackage{amsmath,amssymb,graphicx,booktabs}
-\usepackage{etoolbox}
-\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,AutoFakeSlant=.18]{FandolSong-Regular.otf}
+\usepackage{amsmath,amssymb,graphicx,tabularx}
+\usepackage{etoolbox,setspace,xcolor}
+\usepackage{url}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
 \hypersetup{pdflang={zh-CN}}
 
-% 翻译样式中固定的文案，沿用原有摘要环境和页脚位置。
+% 阅读版保留预印本的版心与标题样式，恢复文档字号和行距。
+\let\normalsize\surveyNormalSize
+\let\small\surveySmallSize
+\setstretch{1.25}
+\AtBeginDocument{\setlength{\parfillskip}{0pt plus .8\linewidth}}
+\raggedbottom
 \patchcmd{\abstract}{Abstract}{摘要}{}{%
-  \PackageError{research-survey}{Cannot localize the NeurIPS 2026 abstract}{}
+  \PackageError{research-survey}{Cannot localize the NeurIPS 2026 abstract}{}%
 }
 \makeatletter
 \renewcommand{\@noticestring}{预印本}
@@ -28,9 +33,45 @@
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 \renewcommand{\appendixname}{附录}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\surveytablesetup}{%
+  \setstretch{1}%
+  \fontsize{9.3pt}{12pt}\selectfont
+  \setlength{\tabcolsep}{5pt}%
+  \setlength{\arrayrulewidth}{.4pt}%
+  \renewcommand{\arraystretch}{1.17}%
+}
+
+\newenvironment{surveyquestions}{%
+  \setlength{\leftmargini}{0pt}%
+  \setlength{\labelsep}{0pt}%
+  \begin{itemize}%
+    \setlength{\parskip}{0pt}%
+    \setlength{\itemsep}{2pt}%
+}{\end{itemize}}
+\newcommand{\surveyquestion}[1]{\item[]\textbullet\enspace\textbf{#1}\enspace\ignorespaces}
+
+\definecolor{surveydefinitionbg}{HTML}{EDF4FA}
+\definecolor{surveydefinitiontitle}{HTML}{21486B}
+\newsavebox{\surveydefinitionbox}
+\newenvironment{surveydefinition}[1]{%
+  \par\addvspace{.35\baselineskip}%
+  \setlength{\fboxsep}{8pt}%
+  \begin{lrbox}{\surveydefinitionbox}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+      \setlength{\parskip}{.35\baselineskip}%
+      \textcolor{surveydefinitiontitle}{\textbf{#1}}\par\ignorespaces
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \noindent\colorbox{surveydefinitionbg}{\usebox{\surveydefinitionbox}}%
+  \par\addvspace{.35\baselineskip}%
+}
 
 \title{中文综述论文模板}
 \author{作者姓名\\研究单位}
+\date{}
 
 \begin{document}
 \maketitle
@@ -45,19 +86,25 @@
 
 从具体的研究问题出发，说明它为现有方法带来了什么困难。界定本文所讨论的任务、输入和评价目标，并说明哪些相关场景超出本文范围。必要时引用代表性工作，交代该问题如何形成以及现有方法在哪些条件下仍有不足\citep{template-paper}。
 
-\subsection{综述范围与主要贡献}
+\subsection{研究问题与范围}
 
-明确本文要回答的核心问题，并说明现有综述或实验为何还不足以回答。用一段话说明本文采用的分类依据、比较维度，以及由这些比较得到的主要认识。
+\begin{surveyquestions}
+  \surveyquestion{机制} 主要方法如何把输入和反馈转化为系统更新？
+  \surveyquestion{取舍} 不同设计在哪些条件下有效，会引入哪些代价？
+  \surveyquestion{评测} 哪些对照和指标能区分这些设计的效果？
+\end{surveyquestions}
 
-\section{综述方法}
+用影响结论的条件界定研究范围，并说明后续章节的比较维度。
 
-\subsection{文献检索与筛选}
+\section{背景与概念边界}
 
-列出实际使用的检索来源、术语、覆盖年份和检索截止日期。说明论文纳入、排除和合并版次的依据，以及如何通过参考文献和后续引文补充检索。若只考察代表性文献，应说明选择依据和覆盖范围。
+\begin{surveydefinition}{定义示例}
+在此说明关键概念的含义、适用范围与相邻概念。必要时给出会用于后文的符号和约束。
+\end{surveydefinition}
 
-\subsection{证据提取与比较口径}
+说明所用分析单位是整套系统、系统中的模块，还是某项实验可辨认的干预方式。用同一实例说明不同分析单位如何改变归类与结论。
 
-说明逐篇记录的材料，例如核心机制、模型、数据集、评测指标、资源预算、消融结果和失败案例。给出统一的比较口径，并说明条件不同或关键结果未报告时如何呈现证据。
+% 若论文依赖系统检索与筛选来支持文献覆盖，在分类之前独立说明综述方法。
 
 \section{方法分类与研究进展}
 
@@ -67,7 +114,9 @@
 
 \subsection{代表性路线与关键变体}
 
-用连续段落说明每类方法如何工作、试图解决哪一类困难，以及代表性设计在同一机制上做了哪些改变。比较这些改变对资源需求、适用条件和失败模式的影响。写作时可按实际技术路线拆分本小节，并用具体的机制名称命名。
+将此小节拆分为具体技术路线。先解释各主要方法读入什么、如何作出选择和产生输出，再按做法归纳共性、差异和适用条件。图、公式或算法放在能解释关键步骤的位置，并在正文指出读者应从中看到什么。
+
+% 插入原论文图或重绘图时，图注标明文献、原图号、转载或改绘和适用许可。
 
 \section{比较分析}
 
@@ -75,24 +124,30 @@
 
 按共同维度比较不同路线，解释表~\ref{tab:comparison} 中值得关注的相似点和差异。结合代表性研究说明为什么某种设计可能改善目标指标，以及它需要什么前提、会带来什么代价。
 
-\begin{table}[htbp]
+\begin{table}[!htb]
   \caption{技术路线比较表模板}
   \label{tab:comparison}
   \centering
-  \renewcommand{\arraystretch}{1.18}
-  \begin{tabular}{@{}p{.16\linewidth}p{.25\linewidth}p{.25\linewidth}p{.23\linewidth}@{}}
-    \toprule
-    路线 & 关键机制 & 证据与设定 & 适用边界 \\
-    \midrule
+  \surveytablesetup
+  \begin{tabularx}{\linewidth}{@{}l|CCC@{}}
+    \hline
+    \textbf{路线} & \textbf{关键机制} & \textbf{证据与设定} & \textbf{适用边界} \\
+    \hline
     路线甲 & 填写干预位置和使用的信号 & 填写代表性结果及其对照\citep{template-paper} & 填写所需条件与已知代价 \\
     路线乙 & 填写与路线甲的机制差异 & 填写实验任务、指标和预算 & 填写已知限制或证据缺口 \\
-    \bottomrule
-  \end{tabular}
+    \hline
+  \end{tabularx}
 \end{table}
+
+\section{评测基准与证据比较}
+
+\subsection{评测覆盖与指标解释}
+
+说明各基准的输入、任务、主要指标与可观察的失败类型。例如，短程正确率和长期状态稳定性分别对应不同的评价单位，两者需要不同的对照与观测时间。对核心基准可另设表格，逐项展示哪些能力得到直接检验。
 
 \subsection{实验证据与适用边界}
 
-说明哪些结论可以由消融或对照直接支持，哪些只在特定设定下成立。比较数值前核对任务、数据、指标、模型和预算。实验口径差异较大时，分别说明各项结果能回答的问题，再讨论需要补充的验证。
+说明哪些结论可以由消融或对照直接支持，哪些只在特定设定下成立。比较数值前核对任务、数据、指标、模型和预算。表面冲突的结果按条件拆开分析，把原文支持的解释和仍需验证的解释分别写明。
 
 \section{讨论与展望}
 
