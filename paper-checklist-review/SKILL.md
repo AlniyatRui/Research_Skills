@@ -1,11 +1,11 @@
 ---
 name: paper-checklist-review
-description: 按 25 条基础要求审查论文或学位论文，默认检查三遍并出具报告，全程只读。 Review papers and theses against a 25-item checklist in three passes by default, then report findings without editing the manuscript.
+description: 按 26 条基础要求审查论文或学位论文，默认检查三遍并出具报告，全程只读。 Review papers and theses against a 26-item checklist in three passes by default, then report findings without editing the manuscript.
 ---
 
 # 论文基础要求检查
 
-根据报告语言读取 [中文清单](references/checklist.md) 或 [英文清单](references/checklist.en.md)，逐条核对 25 项的标题和解释。默认使用用户请求的语言，可按要求提供中文、英文或双语报告。双语报告只执行一组检查，两种语言使用相同的结论和证据。
+根据报告语言读取 [中文清单](references/checklist.md) 或 [英文清单](references/checklist.en.md)，逐条核对 26 项的标题和解释。默认使用用户请求的语言，可按要求提供中文、英文或双语报告。双语报告只执行一组检查，两种语言使用相同的结论和证据。
 
 ## 检查材料
 
@@ -33,11 +33,11 @@ description: 按 25 条基础要求审查论文或学位论文，默认检查三
 - **无法确认。** 写清未能核实的部分和缺少的材料或证据，例如只有源文件时无法确认最终 PDF 的跨页效果。
 - **不适用。** 在已确认论文没有对应元素且该元素可省略时使用，简述理由，例如论文确实没有附录，因此附录表格字体条目不适用。
 
-提交前核对 25 项均有且仅有一个结论，每个问题都有可定位的证据。默认在回复中交付报告，用户指定报告文件时另存到指定位置，并与审查材料分开保存。
+提交前核对 26 项均有且仅有一个结论，每个问题都有可定位的证据。默认在回复中交付报告，用户指定报告文件时另存到指定位置，并与审查材料分开保存。
 
 # Paper Checklist Review
 
-Read the [English checklist](references/checklist.en.md) or [Chinese checklist](references/checklist.md) according to the report language. Check all 25 items, including the requirements in each explanation. Use the language of the request by default, or write in Chinese, English, or both as specified. For a bilingual report, run one review and present the same findings and evidence in both languages.
+Read the [English checklist](references/checklist.en.md) or [Chinese checklist](references/checklist.md) according to the report language. Check all 26 items, including the requirements in each explanation. Use the language of the request by default, or write in Chinese, English, or both as specified. For a bilingual report, run one review and present the same findings and evidence in both languages.
 
 ## Review materials
 
@@ -65,4 +65,4 @@ Briefly identify the manuscript, version or filename, review scope, and number o
 - **Unable to verify.** State which parts remain unverified and what evidence or material is missing. For example, source files alone cannot establish how a table breaks across pages in the final PDF.
 - **Not applicable.** Use when the manuscript demonstrably lacks an optional feature. Briefly explain why, such as when the manuscript has no appendix and there are no appendix tables to check.
 
-Before delivering the report, verify that all 25 items have exactly one conclusion and that each issue has evidence the reader can locate. Deliver the report in the reply by default. If the user specifies a report file, save it separately from the review materials.
+Before delivering the report, verify that all 26 items have exactly one conclusion and that each issue has evidence the reader can locate. Deliver the report in the reply by default. If the user specifies a report file, save it separately from the review materials.
