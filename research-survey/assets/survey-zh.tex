@@ -1,0 +1,115 @@
+% !TeX program = xelatex
+% 配套样式：在同一目录放置官方 neurips_2026.sty。
+% https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip
+% 用 xelatex -no-shell-escape -halt-on-error survey-zh.tex 编译。
+\documentclass{article}
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{etoolbox}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdflang={zh-CN}}
+
+% 翻译样式中固定的文案，沿用原有摘要环境和页脚位置。
+\patchcmd{\abstract}{Abstract}{摘要}{}{%
+  \PackageError{research-survey}{Cannot localize the NeurIPS 2026 abstract}{}
+}
+\makeatletter
+\renewcommand{\@noticestring}{预印本}
+\makeatother
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\appendixname}{附录}
+
+\title{中文综述论文模板}
+\author{作者姓名\\研究单位}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+在此写中文摘要。第一句交代研究背景和本文要回答的问题，随后概括纳入的研究范围和比较维度。用具体结论说明不同技术路线在什么条件下表现出不同的优势，以及哪些证据支持这种判断。最后交代影响结论的主要限制。摘要应能独立阅读，让读者了解本文综述了什么、发现了什么，以及结论适用于哪些场景。
+\end{abstract}
+
+\section{引言}
+
+\subsection{研究背景与问题定义}
+
+从具体的研究问题出发，说明它为现有方法带来了什么困难。界定本文所讨论的任务、输入和评价目标，并说明哪些相关场景超出本文范围。必要时引用代表性工作，交代该问题如何形成以及现有方法在哪些条件下仍有不足\citep{template-paper}。
+
+\subsection{综述范围与主要贡献}
+
+明确本文要回答的核心问题，并说明现有综述或实验为何还不足以回答。用一段话说明本文采用的分类依据、比较维度，以及由这些比较得到的主要认识。
+
+\section{综述方法}
+
+\subsection{文献检索与筛选}
+
+列出实际使用的检索来源、术语、覆盖年份和检索截止日期。说明论文纳入、排除和合并版次的依据，以及如何通过参考文献和后续引文补充检索。若只考察代表性文献，应说明选择依据和覆盖范围。
+
+\subsection{证据提取与比较口径}
+
+说明逐篇记录的材料，例如核心机制、模型、数据集、评测指标、资源预算、消融结果和失败案例。给出统一的比较口径，并说明条件不同或关键结果未报告时如何呈现证据。
+
+\section{方法分类与研究进展}
+
+\subsection{分类依据}
+
+选择能够解释技术差异的分类轴，例如干预发生在哪个阶段、方法依赖什么信号，或系统是否需要额外训练。说明分类依据为何与研究问题有关，并解释横跨多类的工作如何归类。
+
+\subsection{代表性路线与关键变体}
+
+用连续段落说明每类方法如何工作、试图解决哪一类困难，以及代表性设计在同一机制上做了哪些改变。比较这些改变对资源需求、适用条件和失败模式的影响。写作时可按实际技术路线拆分本小节，并用具体的机制名称命名。
+
+\section{比较分析}
+
+\subsection{机制与代价}
+
+按共同维度比较不同路线，解释表~\ref{tab:comparison} 中值得关注的相似点和差异。结合代表性研究说明为什么某种设计可能改善目标指标，以及它需要什么前提、会带来什么代价。
+
+\begin{table}[htbp]
+  \caption{技术路线比较表模板}
+  \label{tab:comparison}
+  \centering
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}p{.16\linewidth}p{.25\linewidth}p{.25\linewidth}p{.23\linewidth}@{}}
+    \toprule
+    路线 & 关键机制 & 证据与设定 & 适用边界 \\
+    \midrule
+    路线甲 & 填写干预位置和使用的信号 & 填写代表性结果及其对照\citep{template-paper} & 填写所需条件与已知代价 \\
+    路线乙 & 填写与路线甲的机制差异 & 填写实验任务、指标和预算 & 填写已知限制或证据缺口 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{实验证据与适用边界}
+
+说明哪些结论可以由消融或对照直接支持，哪些只在特定设定下成立。比较数值前核对任务、数据、指标、模型和预算。实验口径差异较大时，分别说明各项结果能回答的问题，再讨论需要补充的验证。
+
+\section{讨论与展望}
+
+\subsection{研究局限与开放问题}
+
+讨论文献覆盖、报告完整性和实验条件对结论的影响。选取最值得追踪的证据缺口，说明怎样的额外对照能够检验现有解释，以及什么结果会改变本文的判断。
+
+\section{结论}
+
+按引言中的问题顺序给出综合结论，概括不同路线各自适用的条件，并指出现有证据还无法解决的关键问题。
+
+% 换成实际引用的文献，或将 thebibliography 替换为 BibTeX。
+\begin{thebibliography}{1}
+\bibitem{template-paper}
+作者姓名。论文题名。发表会议或期刊，年份。此条为参考文献格式示例。
+\end{thebibliography}
+% \bibliographystyle{plainnat}
+% \bibliography{references}
+
+\end{document}
